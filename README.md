@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🐾 PawCare – Pet Healthcare Management Platform (MERN)
 
 Pet owners register, manage multiple pets, book vet appointments (with double-booking protection), view prescriptions
@@ -104,3 +105,7 @@ curl -X POST $API/prescriptions -H "Authorization: Bearer $TOKEN" -H 'Content-Ty
 - **PDF download:** "Download PDF" opens the browser print dialog → choose *Save as PDF*.
 - **Password reset:** needs SMTP in production. Without SMTP, in development the reset link is shown on screen / logged.
 - Cold starts: first request after idle on Vercel serverless can take a few seconds (DB connection is cached afterwards).
+=======
+# pet-healthcare
+PawCare: a full-stack MERN pet healthcare platform for managing pets, vet appointments, prescriptions and medical history.
+>>>>>>> 219e30376a64f0cdcccef81a9420cf37853705ba
