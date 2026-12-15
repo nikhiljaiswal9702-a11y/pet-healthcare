@@ -22,7 +22,7 @@ A full-stack **MERN** application where pet owners register, manage multiple pet
 | Frontend | React (Vite), Tailwind CSS, React Router, Axios, React Hook Form, Recharts, Lucide React, react-hot-toast |
 | Backend | Node.js, Express, Mongoose, JWT, bcryptjs, Multer, Nodemailer |
 | Database / storage | MongoDB Atlas, Cloudinary |
-| Deployment | Vercel (two projects: frontend + serverless backend) |
+| Deployment | Vercel (frontend + serverless backend as services in one project) |
 
 ## 📁 Project Structure
 
@@ -104,17 +104,15 @@ The web dashboard is the **owner portal**. Vet and admin accounts use the role-p
 
 | Variable | Description |
 |---|---|
-| `VITE_API_URL` | Backend API base URL, ending in `/api` |
+| `VITE_API_URL` | Optional API base URL override, ending in `/api`; defaults to `http://localhost:5000/api` in development and `/api` in production |
 
 ## ☁️ Deploy on Vercel
 
-Push the repo to GitHub, then create **two** Vercel projects from it.
-
-1. **Atlas:** Network Access → allow `0.0.0.0/0`.
-2. **Backend project:** Root Directory `backend`, Framework **Other**. Add the backend environment variables (leave `CLIENT_URL` empty for now) and deploy. Check `https://<backend>.vercel.app/api/health`.
-3. **Frontend project:** Root Directory `frontend`, Framework **Vite**. Add `VITE_API_URL=https://<backend>.vercel.app/api` and deploy.
-4. **Connect:** set the backend's `CLIENT_URL` to the frontend URL and **redeploy the backend**.
-5. **Data:** a fresh database has no vets. Run `npm run seed` locally against Atlas for demo data, or create `Veterinarian` documents manually.
+1. Import the repository as **one Vercel project** from its repository root. The root `vercel.json` builds the `backend` and `frontend` services together and routes `/api/*` to the backend and all other paths to the frontend.
+2. Add the backend environment variables from `backend/.env.example` to the Vercel project. Set `CLIENT_URL` to the project's public URL (or custom domain); the API and frontend share that origin. Do not set `VITE_API_URL` for this deployment: the frontend uses `/api` and the public rewrite routes those requests to the backend.
+3. Configure MongoDB Atlas network access for Vercel and set production credentials for the database, JWT, uploads, email, and cron as needed.
+4. Deploy and check `https://<project-domain>/api/health`.
+5. A fresh database has no vets. Run `npm run seed` locally against Atlas for demo data, or create `Veterinarian` documents manually.
 
 > Environment variable changes on Vercel only take effect after a redeploy.
 
