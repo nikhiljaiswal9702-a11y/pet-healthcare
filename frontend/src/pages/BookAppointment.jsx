@@ -39,7 +39,13 @@ export default function BookAppointment() {
   "Radiology",
   "Physiotherapy"
 ];
-  const filteredVets = (vets.data || []).filter((v) => !form.department || v.department === form.department);
+  const filteredVets = form.department
+  ? (vets.data || []).filter(
+      (v) =>
+        v.department?.trim().toLowerCase() ===
+        form.department.trim().toLowerCase()
+    )
+  : [];
   const vet = (vets.data || []).find((v) => v._id === form.veterinarianId);
 
   if (pets.loading || vets.loading) return <PageLoader />;
@@ -97,27 +103,34 @@ export default function BookAppointment() {
     </Field>
 
     <Field label="Veterinarian *">
-      <select
-        className="input h-[60px] rounded-2xl border-slate-200 bg-white px-5 text-base focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
-        value={form.veterinarianId}
-        onChange={(e) =>
-          set({
-            veterinarianId: e.target.value,
-            timeSlot: '',
-            type: 'in-person'
-          })
-        }
-        required
-      >
-        <option value="">Select veterinarian</option>
+  <select
+    className="input"
+    value={form.veterinarianId}
+    disabled={!form.department}
+    onChange={(e) =>
+      set({
+        veterinarianId: e.target.value,
+        timeSlot: '',
+        type: 'in-person'
+      })
+    }
+    required
+  >
+    <option value="">
+      {!form.department
+        ? "First select a department"
+        : filteredVets.length === 0
+        ? "No doctors available in this department"
+        : "Select veterinarian"}
+    </option>
 
-        {filteredVets.map((v) => (
-          <option key={v._id} value={v._id}>
-            {v.name} – {v.department}
-          </option>
-        ))}
-      </select>
-    </Field>
+    {filteredVets.map((v) => (
+      <option key={v._id} value={v._id}>
+        {v.name}
+      </option>
+    ))}
+  </select>
+</Field>
 
   </div>
 
