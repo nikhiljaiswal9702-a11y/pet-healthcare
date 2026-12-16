@@ -56,17 +56,62 @@ export default function BookAppointment() {
             {form.petId === p._id && <Check className="h-5 w-5 text-brand-600" />}</button>))}</div>
       </Step>
 
-      <Step n={2} title="Department & veterinarian">
-        <div className="mb-4 grid gap-4 sm:grid-cols-2">
-          <Field label="Department / consultation type">
-            <select className="input" value={form.department} onChange={(e) => set({ department: e.target.value, veterinarianId: '', timeSlot: '' })}>
-              <option value="">All departments</option>{departments.map((d) => <option key={d}>{d}</option>)}</select></Field>
-          <Field label="Veterinarian *">
-            <select className="input" value={form.veterinarianId} onChange={(e) => set({ veterinarianId: e.target.value, timeSlot: '', type: 'in-person' })}>
-              <option value="">Select veterinarian</option>{filteredVets.map((v) => <option key={v._id} value={v._id}>{v.name} – {v.department}</option>)}</select></Field>
-        </div>
-        {vet && <div className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">{vet.specialization} · {vet.experienceYears} yrs experience · Fee ₹{vet.consultationFee}</div>}
-      </Step>
+      
+<Step n={2} title="Department & veterinarian">
+  <div className="mb-4 grid gap-5 sm:grid-cols-2">
+
+    <Field label="Department / consultation type">
+      <select
+        className="input h-[60px] rounded-2xl border-slate-200 bg-white px-5 text-base focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+        value={form.department}
+        onChange={(e) =>
+          set({
+            department: e.target.value,
+            veterinarianId: '',
+            timeSlot: ''
+          })
+        }
+      >
+        <option value="">All departments</option>
+
+        {departments.map((d) => (
+          <option key={d} value={d}>{d}</option>
+        ))}
+      </select>
+    </Field>
+
+    <Field label="Veterinarian *">
+      <select
+        className="input h-[60px] rounded-2xl border-slate-200 bg-white px-5 text-base focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+        value={form.veterinarianId}
+        onChange={(e) =>
+          set({
+            veterinarianId: e.target.value,
+            timeSlot: '',
+            type: 'in-person'
+          })
+        }
+        required
+      >
+        <option value="">Select veterinarian</option>
+
+        {filteredVets.map((v) => (
+          <option key={v._id} value={v._id}>
+            {v.name} – {v.department}
+          </option>
+        ))}
+      </select>
+    </Field>
+
+  </div>
+
+  {vet && (
+    <div className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
+      {vet.specialization} · {vet.experienceYears} yrs experience · Fee ₹{vet.consultationFee}
+    </div>
+  )}
+</Step>
+
 
       <Step n={3} title="Date & time">
         <Field label="Appointment date *"><input type="date" className="input sm:max-w-xs" min={todayStr()} value={form.date} onChange={(e) => set({ date: e.target.value, timeSlot: '' })} /></Field>
