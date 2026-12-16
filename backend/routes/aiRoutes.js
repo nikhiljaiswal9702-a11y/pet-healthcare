@@ -65,12 +65,23 @@ router.post('/chat', asyncHandler(async (req, res) => {
     const { name, type, breed, gender, ageYears, weight, allergies, medicalConditions } = pet;
     context = 'The question is about this pet: ' + JSON.stringify({ name, type, breed, gender, ageYears, weightKg: weight, allergies, medicalConditions });
   }
+  let reason = '';
+  if (only) {
+    try {
+      return res.json({ data: await runAI('chatbot', history, { only, context }) });
+    } catch (e) {
+      console.error(e.message);
+      const code = e.message.match(/\b(401|402|403|404|410|429|5\d\d)\b/)?.[1];
+      reason = code ? `error ${code}` : /timed? ?out/i.test(e.message) ? 'timed out' : /empty reply/i.test(e.message) ? 'empty reply' : 'no response';
+    }
+  }
   try {
-    const out = await runAI('chatbot', history, { only, context });
+    const out = await runAI('chatbot', history, { context });
+    if (reason) out.text = `(${only.modelId} failed: ${reason}. A backup model answered.)\n\n${out.text}`;
     res.json({ data: out });
   } catch (e) {
     console.error(e.message);
-    res.status(502).json({ message: only ? 'This model did not answer. Pick another model.' : 'The assistant is unavailable right now.' });
+    res.status(502).json({ message: reason ? `The selected model failed (${reason}) and the backups did too.` : 'The assistant is unavailable right now.' });
   }
 }));
 
