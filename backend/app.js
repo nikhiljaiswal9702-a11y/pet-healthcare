@@ -28,13 +28,13 @@ app.use('/api', async (req, res, next) => {
 
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
+app.use('/api/ai', require('./routes/aiRoutes'));
 app.use('/api/pets', require('./routes/petRoutes'));
 app.use('/api/veterinarians', require('./routes/vetRoutes'));
 app.use('/api/appointments', require('./routes/appointmentRoutes'));
 app.use('/api/prescriptions', require('./routes/prescriptionRoutes'));
 app.use('/api/medical-records', require('./routes/medicalRecordRoutes'));
 app.use('/api/notifications', require('./routes/notificationRoutes'));
-app.use('/api/chat', require('./routes/chatRoutes'));
 app.use('/api/dashboard', protect, authorize('owner'), require('./controllers/dashboardController').overview);
 
 // Daily reminder job (Vercel Cron sends "Authorization: Bearer <CRON_SECRET>")

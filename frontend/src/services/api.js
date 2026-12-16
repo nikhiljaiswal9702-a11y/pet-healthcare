@@ -67,10 +67,12 @@ export const userApi = {
   update: (fd) => api.put('/users/profile', fd),
   password: (d) => api.put('/users/password', d),
 };
-export const chatApi = {
-  public: (messages) => api.post('/chat/public', { messages }),
-  personal: (messages) => api.post('/chat/personal', { messages }),
-};
 export const dashApi = { overview: () => api.get('/dashboard') };
+
+export const aiApi = {
+  chat: (body) => api.post('/ai/chat', body),
+  models: () => api.get('/ai/chat/models'),
+  refresh: () => api.post('/ai/chat/refresh'),
+};
 
 export default api;

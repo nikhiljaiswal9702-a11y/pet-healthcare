@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Bell, CalendarDays, FileHeart, LayoutDashboard, LogOut, Menu, PawPrint, Pill, Settings, Stethoscope, UserCircle, X } from 'lucide-react';
+import { Bell, CalendarDays, FileHeart, LayoutDashboard, LogOut, Menu, MessageCircle, PawPrint, Pill, Settings, Stethoscope, UserCircle, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { notifApi } from '../services/api';
 import { initials } from '../utils/format';
-import PawBot from '../components/PawBot';
 
 const NAV = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
@@ -12,6 +11,7 @@ const NAV = [
   { to: '/appointments', label: 'Appointments', icon: CalendarDays },
   { to: '/prescriptions', label: 'Prescriptions', icon: Pill },
   { to: '/history', label: 'Medical History', icon: FileHeart },
+  { to: '/assistant', label: 'AI Assistant', icon: MessageCircle },
   { to: '/notifications', label: 'Notifications', icon: Bell, badge: true },
   { to: '/profile', label: 'My Profile', icon: UserCircle },
   { to: '/settings', label: 'Settings', icon: Settings },
@@ -84,8 +84,6 @@ export default function DashboardLayout() {
         </header>
         <main className="mx-auto max-w-7xl p-4 sm:p-8"><Outlet /></main>
       </div>
-
-      <PawBot mode="personal" />
     </div>
   );
 }

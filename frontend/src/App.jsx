@@ -2,7 +2,6 @@ import { Route, Routes } from 'react-router-dom';
 import ProtectedRoute, { GuestRoute } from './components/ProtectedRoute';
 import DashboardLayout from './layouts/DashboardLayout';
 import { useAuth } from './context/AuthContext';
-import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
@@ -17,7 +16,9 @@ import MedicalHistory from './pages/MedicalHistory';
 import Notifications from './pages/Notifications';
 import Profile from './pages/Profile';
 import Settings from './pages/Settings';
+import Assistant from './pages/Assistant';
 import NotFound from './pages/NotFound';
+import Landing from './pages/Landing';
 
 // The dashboard is the pet-owner portal. Vet/admin accounts use the role-protected API (see README).
 function OwnerOnly({ children }) {
@@ -36,7 +37,6 @@ function OwnerOnly({ children }) {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Landing />} />
       <Route path="/login" element={<GuestRoute><Login /></GuestRoute>} />
       <Route path="/register" element={<GuestRoute><Register /></GuestRoute>} />
       <Route path="/forgot-password" element={<GuestRoute><ForgotPassword /></GuestRoute>} />
@@ -50,11 +50,13 @@ export default function App() {
         <Route path="/appointments/book" element={<BookAppointment />} />
         <Route path="/prescriptions" element={<Prescriptions />} />
         <Route path="/history" element={<MedicalHistory />} />
+        <Route path="/assistant" element={<Assistant />} />
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<NotFound />} />
       </Route>
+      <Route path="/" element={<GuestRoute><Landing /></GuestRoute>} />
     </Routes>
   );
 }
