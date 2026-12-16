@@ -4,6 +4,7 @@ import { Bell, CalendarDays, FileHeart, LayoutDashboard, LogOut, Menu, PawPrint,
 import { useAuth } from '../context/AuthContext';
 import { notifApi } from '../services/api';
 import { initials } from '../utils/format';
+import PawBot from '../components/PawBot';
 
 const NAV = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
@@ -83,6 +84,8 @@ export default function DashboardLayout() {
         </header>
         <main className="mx-auto max-w-7xl p-4 sm:p-8"><Outlet /></main>
       </div>
+
+      <PawBot mode="personal" />
     </div>
   );
 }

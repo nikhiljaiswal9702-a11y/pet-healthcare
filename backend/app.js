@@ -34,6 +34,7 @@ app.use('/api/appointments', require('./routes/appointmentRoutes'));
 app.use('/api/prescriptions', require('./routes/prescriptionRoutes'));
 app.use('/api/medical-records', require('./routes/medicalRecordRoutes'));
 app.use('/api/notifications', require('./routes/notificationRoutes'));
+app.use('/api/chat', require('./routes/chatRoutes'));
 app.use('/api/dashboard', protect, authorize('owner'), require('./controllers/dashboardController').overview);
 
 // Daily reminder job (Vercel Cron sends "Authorization: Bearer <CRON_SECRET>")

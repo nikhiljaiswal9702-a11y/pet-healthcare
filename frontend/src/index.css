@@ -18,3 +18,18 @@
 }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .fade-up { animation: fadeUp .3s ease both; }
+
+/* Landing hero: one entrance sequence on page load */
+@keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero-reveal { animation: heroIn .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+
+/* PawBot */
+@keyframes pawbotOpen { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.pawbot-panel { animation: pawbotOpen .2s ease both; }
+@keyframes pawbotDot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.pawbot-dot { animation: pawbotDot 1s infinite ease-in-out; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal, .pawbot-panel, .pawbot-dot { animation: none; }
+  html { scroll-behavior: auto; }
+}
