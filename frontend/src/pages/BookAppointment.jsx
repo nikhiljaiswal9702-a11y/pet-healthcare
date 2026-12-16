@@ -79,12 +79,13 @@ export default function BookAppointment() {
       </Step>
 
       
+
 <Step n={2} title="Department & veterinarian">
-  <div className="mb-4 grid gap-5 sm:grid-cols-2">
+  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
 
     <Field label="Department / consultation type">
       <select
-        className="input h-[60px] rounded-2xl border-slate-200 bg-white px-5 text-base focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+        className="input !h-[58px] !min-h-0 !w-full box-border rounded-2xl px-5 text-base"
         value={form.department}
         onChange={(e) =>
           set({
@@ -94,8 +95,7 @@ export default function BookAppointment() {
           })
         }
       >
-        <option value="">All departments</option>
-
+        <option value="">Select department</option>
         {departments.map((d) => (
           <option key={d} value={d}>{d}</option>
         ))}
@@ -103,43 +103,44 @@ export default function BookAppointment() {
     </Field>
 
     <Field label="Veterinarian *">
-  <select
-    className="input"
-    value={form.veterinarianId}
-    disabled={!form.department}
-    onChange={(e) =>
-      set({
-        veterinarianId: e.target.value,
-        timeSlot: '',
-        type: 'in-person'
-      })
-    }
-    required
-  >
-    <option value="">
-      {!form.department
-        ? "First select a department"
-        : filteredVets.length === 0
-        ? "No doctors available in this department"
-        : "Select veterinarian"}
-    </option>
+      <select
+        className="input !h-[58px] !min-h-0 !w-full box-border rounded-2xl px-5 text-base"
+        value={form.veterinarianId}
+        disabled={!form.department}
+        onChange={(e) =>
+          set({
+            veterinarianId: e.target.value,
+            timeSlot: '',
+            type: 'in-person'
+          })
+        }
+        required
+      >
+        <option value="">
+          {!form.department
+            ? 'First select a department'
+            : filteredVets.length === 0
+            ? 'No doctors available in this department'
+            : 'Select veterinarian'}
+        </option>
 
-    {filteredVets.map((v) => (
-      <option key={v._id} value={v._id}>
-        {v.name}
-      </option>
-    ))}
-  </select>
-</Field>
+        {filteredVets.map((v) => (
+          <option key={v._id} value={v._id}>
+            {v.name}
+          </option>
+        ))}
+      </select>
+    </Field>
 
   </div>
 
   {vet && (
-    <div className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
-      {vet.specialization} · {vet.experienceYears} yrs experience · Fee ₹{vet.consultationFee}
+    <div className="mt-4 rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
+      {vet.specialization} · {vet.experienceYears} years experience · Fee ₹{vet.consultationFee}
     </div>
   )}
 </Step>
+
 
 
       <Step n={3} title="Date & time">
