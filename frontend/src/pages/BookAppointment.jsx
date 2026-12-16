@@ -22,7 +22,23 @@ export default function BookAppointment() {
   const [busy, setBusy] = useState(false);
   const set = (patch) => setForm((f) => ({ ...f, ...patch }));
 
-  const departments = useMemo(() => [...new Set((vets.data || []).map((v) => v.department))], [vets.data]);
+  const departments = [
+  "General Veterinary",
+  "Cardiology",
+  "Ophthalmology",
+  "Dermatology",
+  "Dentistry",
+  "Orthopedics",
+  "Neurology",
+  "Oncology",
+  "Gastroenterology",
+  "Dermatology",
+  "Surgery",
+  "Emergency & Critical Care",
+  "Internal Medicine",
+  "Radiology",
+  "Physiotherapy"
+];
   const filteredVets = (vets.data || []).filter((v) => !form.department || v.department === form.department);
   const vet = (vets.data || []).find((v) => v._id === form.veterinarianId);
 
